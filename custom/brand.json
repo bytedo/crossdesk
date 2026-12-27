@@ -1,0 +1,9 @@
+{
+  "signal_host": "desk.lalkk.com",
+  "signal_port": 9099,
+  "update_host": "desk.lalkk.com",
+  "download_origin": "https://desk.lalkk.com/downloads",
+  "website_url": "https://desk.lalkk.com/downloads/",
+  "github_repo": "bytedo/crossdesk",
+  "update_public_key": "afbad31261ad35f4ed42f1767b939d0bcd675d6d68dd17e122aba1daf8e8c67a"
+}
