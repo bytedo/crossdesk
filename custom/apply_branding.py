@@ -111,12 +111,17 @@ def build_replacements(brand: dict) -> list[tuple[str, str]]:
         ("https://downloads.crossdesk.cn", download_origin),
         # 3. 信令默认服务器主机名
         ("api.crossdesk.cn", signal_host),
-        # 4. 官网链接与更新回退链接
+        # 4. 隐藏桌面端更新弹窗底部显性网址文本（保留点击跳转功能）
+        (
+            'text: UiStrings.access-website + "https://crossdesk.cn";',
+            "text: UiStrings.access-website;",
+        ),
+        # 5. 官网链接与更新回退链接
         ("https://www.crossdesk.cn/", website_url),
         ("https://www.crossdesk.cn", website_no_slash),
         ("https://crossdesk.cn/", website_url),
         ("https://crossdesk.cn", website_url),
-        # 5. GitHub 仓库指向（反馈、Release 回退、关于页源码信息）
+        # 6. GitHub 仓库指向（反馈、Release 回退、关于页源码信息）
         ("https://github.com/kunkundi/crossdesk", github_url),
     ]
 
@@ -192,7 +197,9 @@ def main() -> int:
                 hits += updated.count(old)
                 updated = updated.replace(old, new)
         if updated != original:
-            path.write_text(updated, encoding="utf-8", newline="")
+            # 兼容 Ubuntu 20.04 构建容器中的 Python 3.8（Path.write_text 无 newline 参数）
+            with path.open("w", encoding="utf-8", newline="") as fp:
+                fp.write(updated)
             changed_files.append((path.relative_to(ROOT).as_posix(), hits))
 
     print(
