@@ -170,6 +170,12 @@ def verify_no_leaks(brand: dict) -> list[str]:
 
 
 def main() -> int:
+    # 兼容英文版 Windows Runner 默认 cp1252 终端编码
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
     brand = load_brand()
     replacements = build_replacements(brand)
     changed_files: list[tuple[str, int]] = []
